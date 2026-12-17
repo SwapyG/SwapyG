@@ -1,89 +1,61 @@
 # Swapnil Gaikwad
 
-**Software Engineer | Backend, AI Infrastructure, and Verification Systems**
+**Software Engineering · Data Analytics · Data Engineering · AI Systems**
 
-I design and build production-grade AI systems end to end: distributed backends,
-deterministic verification pipelines, and performance-optimized inference. My current
-work is Helmric, a verification and accountability layer for AI agents, built solo
-across four codebases in Python and Rust.
+I built [Helmric](https://github.com/SwapyG/helmric-gateway) to check AI-generated answers against source documents. I also build data pipelines, analyse customer behaviour and optimise machine learning models for NVIDIA GPUs and Apple Silicon.
 
-[LinkedIn](https://www.linkedin.com/in/swapyg/) | [Email](mailto:swapnilg768@gmail.com) | [Helmric](https://helmric.com/)
+I hold a **Master of Data Science** from the **University of Western Australia**.
 
----
+[LinkedIn](https://www.linkedin.com/in/swapyg/) · [Email](mailto:swapnilg768@gmail.com) · [Helmric](https://helmric.com/)
 
-## Featured Project: Helmric
+## AI infrastructure and backend engineering
 
-**A verification and governance layer for AI agents.** Helmric checks what an agent
-says or does against human-approved rules and source evidence, halts violations for a
-named reviewer, and produces cryptographically signed records an auditor can verify
-offline, without trusting the platform.
+### [Helmric — AI verification and accountability](https://github.com/SwapyG/helmric-gateway)
 
-- Deterministic claim-level verification engine (DeBERTa-v3 NLI, int8 quantized):
-  validated on 101 real-world grounding failures at a 97.2% catch rate and 100% precision
-- Distributed backend in Python (FastAPI, PostgreSQL, Redis) deployed across AWS,
-  Heroku, Railway, and Vercel, with a public SDK and REST APIs
-- Desktop client security core in Rust (Tauri v2): native Ed25519 signature
-  verification proven byte-identical with the Python signing service
-- OpenAI-compatible gateway routing to local models first, escalating only verified
-  failures: load-tested at 128 requests/minute with zero errors, a 240-request
-  concurrent flood fully drained, and a 200x worst-case latency improvement
-- Signed, replayable audit records with Merkle-rooted conformance proofs and a
-  standalone offline verifier
-- Selected for LaunchLAB AI, LaunchPad AI (Bloom), and the Boab AI cohort
+As Helmric's **sole engineer**, I built the backend with `Python`, `FastAPI`, `PostgreSQL` and `Redis`. I also built a `Rust` verifier so reviewers can check signed audit records offline.
 
-**Live:** [helmric.com](https://helmric.com/)
+- **Claim verification** — I evaluated the verifier on **101 internal cases**. In a separate insurance case study, I traced two unsupported claims to a policy endorsement the search system had missed.
+- **Model routing** — For supported workflows, the gateway tries a local model first and escalates when the answer fails a verification check.
+- **Load testing** — The gateway handled **128 requests per minute without errors** in a synthetic test.
 
----
+### [Persistent memory for AI agents](https://github.com/SwapyG/episodic-memory)
 
-## Core Expertise
+I built **seven Model Context Protocol (MCP) tools** with `Python` and `SQLite FTS5` so coding agents can search previous decisions and resume work after a restart.
 
-**Systems and Backend:** Python, Rust, FastAPI, async architecture, REST APIs,
-event-driven systems, background workers, multi-tenant API design
+[Try the offline example](https://github.com/SwapyG/episodic-memory/blob/master/docs/DEVELOPER_QUICKSTART.md) without a model or a paid service.
 
-**AI Systems:** LLM integration, AI agents, RAG pipelines, NLI-based verification,
-structured outputs
+## Data engineering and analytics
 
-**Infrastructure:** PostgreSQL, Redis, SQLite, AWS, Docker, Linux
+### [Australian road safety data warehouse](https://github.com/SwapyG/Data_Warehousing_UWA)
 
-**Security and Verification:** Ed25519 signing, Merkle proofs, tamper-evident
-ledgers, fail-closed design
+My teammate and I combined **four datasets** in a PostgreSQL warehouse with **eight dimensions**. We used Python and pandas to clean the data, then SQL to compare crash patterns across road types and regions.
 
-**Performance Engineering:** CUDA C++, TensorRT, Metal / Core ML, int8 quantization,
-memory optimization
+**Key finding** — Remote national and state highways scored highest on our composite risk measure.
 
----
+### Real-time financial fraud detection
 
-## Engineering Projects
+I built a streaming pipeline with `Apache Kafka` and `Spark Streaming` on `AWS EMR`. It flagged suspicious transactions using transaction amount, credit score and location, and stored records in HBase.
 
-**GPU-Optimized Diffusion Model (CUDA / TensorRT)**
-Custom CUDA kernels for a 2-3x speedup over the PyTorch baseline, 40% VRAM reduction
-during training, and 5x inference acceleration via NVIDIA TensorRT in a containerized
-deployment.
+### Customer retention
 
-**Apple Silicon Optimization (Metal / Core ML)**
-Ported a CUDA-based diffusion model to Metal and Core ML with custom kernels,
-achieving a 2x inference speedup on the Apple Neural Engine; resolved native
-memory-corruption faults across the Python/C++/Objective-C boundary.
+At Teleperformance, I used **SQL and Excel** to investigate recurring customer escalations. I led a broadband service improvement initiative that helped **reduce churn by 20%**.
 
-**Acoustic Traffic Monitoring (Edge AI)**
-Spiking Neural Network for low-power acoustic classification: 87% accuracy under
-edge constraints, with a quantization-aware training pipeline.
+## Machine learning and performance engineering
 
-**Real-Time Fraud Detection Pipeline (Kafka / Spark)**
-Event-driven streaming architecture on AWS EMR using Apache Kafka, Spark Streaming,
-and HBase, classifying transactions as genuine or fraudulent in near real time.
+### [GPU-optimised diffusion model](https://github.com/SwapyG/GPU-Optimized-Diffusion-Model)
 
----
+I wrote custom CUDA C++ kernels and integrated NVIDIA TensorRT. The repository includes this sample benchmark.
 
-## How I Work
+| Implementation | Runtime | Speedup vs. PyTorch |
+| --- | ---: | ---: |
+| PyTorch | 12.35 s | 1.00x |
+| Custom CUDA kernels | 4.82 s | 2.56x |
+| NVIDIA TensorRT | **2.78 s** | **4.44x** |
 
-- Real systems, not prototypes: everything above is deployed and measured
-- Fail-closed by default: no output is presented as verified without a checked signature
-- Every performance figure is a measurement, not an estimate
-- End-to-end ownership: backend, infrastructure, AI, and the client
+### [Apple Silicon inference](https://github.com/SwapyG/GPU_Optimized_Diffusion_Model_For_Apple_Silicon)
 
----
+On an Apple M1, generating 16 MNIST images took **5–6 seconds with Core ML**, 11–12 seconds with PyTorch MPS and about 17 seconds with my custom Metal kernel.
 
-## Contact
+### Acoustic traffic monitoring
 
-[LinkedIn](https://www.linkedin.com/in/swapyg/) | [Email](mailto:swapnilg768@gmail.com)
+I used signal processing and machine learning to classify vehicles from roadside audio and explored **spiking neural networks** for low-power monitoring.
